@@ -560,20 +560,28 @@ window.addEventListener('beforeunload', () => {
     window.scrollTo(0, 0);
 });
 
-// Error handling for images
+// Error handling for images 
 document.addEventListener('DOMContentLoaded', () => {
     const images = document.querySelectorAll('img');
     
     images.forEach(img => {
+        // Add loading class for animation
+        img.classList.add('loading');
+        
+        img.addEventListener('load', function() {
+            this.classList.remove('loading');
+            this.classList.add('loaded');
+        });
+        
         img.addEventListener('error', function() {
             // Create placeholder if image fails to load
             this.style.display = 'none';
             
             const placeholder = document.createElement('div');
+            placeholder.className = 'image-placeholder';
             placeholder.style.cssText = `
                 width: ${this.offsetWidth || 300}px;
                 height: ${this.offsetHeight || 200}px;
-                background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
                 display: flex;
                 align-items: center;
                 justify-content: center;
@@ -612,5 +620,193 @@ window.removeEventListener('scroll', updateActiveNavLink);
 window.removeEventListener('scroll', handleScrollAnimations);
 window.addEventListener('scroll', debouncedScrollHandler);
 
+// Dark Mode Toggle
+function initDarkMode() {
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    
+    // Check for saved theme or prefered theme
+    const currentTheme = localStorage.getItem('theme');
+    if (currentTheme === 'dark' || (!currentTheme && prefersDarkScheme.matches)) {
+        document.body.classList.add('dark-mode');
+    }
+    
+    // Toggle dark mode
+    darkModeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark-mode');
+        
+        // Save theme preference
+        const isDarkMode = document.body.classList.contains('dark-mode');
+        localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+    });
+}
+
+// Initialize dark mode when DOM is loaded
+document.addEventListener('DOMContentLoaded', initDarkMode);
+
+// Lazy loading for images
+function initLazyLoading() {
+    const images = document.querySelectorAll('img[loading="lazy"]');
+    
+    if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    // Only load if not already loaded
+                    if (!img.src) {
+                        img.src = img.dataset.src;
+                    }
+                    img.classList.remove('lazy');
+                    imageObserver.unobserve(img);
+                }
+            });
+        });
+        
+        images.forEach(img => {
+            imageObserver.observe(img);
+        });
+    } else {
+        // Fallback for browsers that don't support Intersection Observer
+        images.forEach(img => {
+            img.src = img.dataset.src;
+        });
+    }
+}
+
+// Performance optimization functions
+function optimizePerformance() {
+    // Debounce scroll events
+    let ticking = false;
+    
+    function updateScrollPosition() {
+        // Update elements that depend on scroll position
+        const scrolled = window.pageYOffset;
+        const hero = document.querySelector('.hero');
+        const heroImage = document.querySelector('.hero-image');
+        
+        if (hero && heroImage) {
+            const rate = scrolled * -0.5;
+            heroImage.style.transform = `translateY(${rate}px)`;
+        }
+        
+        ticking = false;
+    }
+    
+    function requestTick() {
+        if (!ticking) {
+            requestAnimationFrame(updateScrollPosition);
+            ticking = true;
+        }
+    }
+    
+    window.addEventListener('scroll', requestTick);
+    
+    // Optimize animations with requestAnimationFrame
+    const elementsToAnimate = document.querySelectorAll('.animate-on-scroll');
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const animationObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                requestAnimationFrame(() => {
+                    entry.target.classList.add('animated');
+                });
+                animationObserver.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+    
+    elementsToAnimate.forEach(element => {
+        animationObserver.observe(element);
+    });
+}
+
+// Initialize performance optimizations
+document.addEventListener('DOMContentLoaded', () => {
+    initLazyLoading();
+    optimizePerformance();
+    
+    // Add loading attribute to all images
+    const allImages = document.querySelectorAll('img');
+    allImages.forEach(img => {
+        if (!img.hasAttribute('loading')) {
+            img.setAttribute('loading', 'lazy');
+        }
+    });
+});
+
+// Prefetch links on hover for better navigation performance
+function prefetchLinks() {
+    const links = document.querySelectorAll('a[href^="#"]');
+    
+    links.forEach(link => {
+        link.addEventListener('mouseenter', () => {
+            const targetId = link.getAttribute('href').substring(1);
+            const targetSection = document.getElementById(targetId);
+            
+            if (targetSection && !targetSection.classList.contains('prefetched')) {
+                // Trigger any animations or loading for the section
+                targetSection.classList.add('prefetched');
+            }
+        });
+    });
+}
+
+document.addEventListener('DOMContentLoaded', prefetchLinks);
+
+// Resource hinting for critical assets
+function addResourceHints() {
+    const fontsLink = document.createElement('link');
+    fontsLink.rel = 'preconnect';
+    fontsLink.href = 'https://fonts.googleapis.com';
+    document.head.appendChild(fontsLink);
+    
+    const fontcdnLink = document.createElement('link');
+    fontcdnLink.rel = 'preconnect';
+    fontcdnLink.href = 'https://fonts.gstatic.com';
+    fontcdnLink.crossOrigin = 'anonymous';
+    document.head.appendChild(fontcdnLink);
+}
+
+document.addEventListener('DOMContentLoaded', addResourceHints);
+
 console.log('🚀 Portfolio website loaded successfully!');
 console.log('👨‍💻 Developed by Trương Hòa Phát');
+
+// Portfolio Filtering
+document.addEventListener('DOMContentLoaded', () => {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // Remove active class from all buttons
+            filterBtns.forEach(b => b.classList.remove('active'));
+            
+            // Add active class to clicked button
+            btn.classList.add('active');
+            
+            const filter = btn.getAttribute('data-filter');
+            
+            projectCards.forEach(card => {
+                if (filter === 'all' || card.getAttribute('data-category').includes(filter)) {
+                    card.classList.remove('filtered');
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(30px)';
+                    setTimeout(() => {
+                        card.classList.add('filtered');
+                    }, 300);
+                }
+            });
+        });
+    });
+});

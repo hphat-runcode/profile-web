@@ -135,6 +135,7 @@ p {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
 }
 
 .nav-logo h2 {
@@ -1041,4 +1042,362 @@ p {
 .navbar.scrolled {
     background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 254, 0.98) 100%);
     box-shadow: 0 2px 20px rgba(33, 150, 243, 0.15);
+}
+
+/* Dark Mode Toggle */
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.dark-mode-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(33, 150, 243, 0.1);
+    color: #2196F3;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.dark-mode-toggle:hover {
+    background: rgba(33, 150, 243, 0.2);
+    transform: translateY(-2px);
+}
+
+.dark-mode-toggle:active {
+    transform: translateY(0);
+}
+
+/* Dark Mode Styles */
+body.dark-mode .dark-mode-toggle {
+    background: rgba(100, 181, 246, 0.2);
+    color: #bbdefb;
+}
+body.dark-mode .navbar {
+    background: rgba(26, 26, 46, 0.95);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .navbar.scrolled {
+    background: rgba(26, 26, 46, 0.98);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .nav-link {
+    color: #e0e0e0;
+}
+
+body.dark-mode .hero {
+    background: linear-gradient(135deg, #0f1a2e 0%, #16213e 25%, #1a1a2e 50%, #16213e 75%, #0f1a2e 100%);
+}
+
+body.dark-mode .hero-title {
+    color: #e0e0e0;
+}
+
+body.dark-mode .hero-subtitle,
+body.dark-mode .hero-description {
+    color: #b0b0b0;
+}
+
+body.dark-mode .profile-img {
+    border: 5px solid #1a1a2e;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .section-title {
+    color: #64b5f6;
+}
+
+body.dark-mode .about {
+    background: linear-gradient(135deg, #16213e 0%, #1a1a2e 50%, #0f3460 100%);
+}
+
+body.dark-mode .about-paragraph {
+    color: #b0b0b0;
+}
+
+body.dark-mode .value-item,
+body.dark-mode .project-card,
+body.dark-mode .cert-item,
+body.dark-mode .education-item,
+body.dark-mode .timeline-content {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #e0e0e0;
+}
+
+body.dark-mode .value-item h4,
+body.dark-mode .project-content h3,
+body.dark-mode .cert-item h4,
+body.dark-mode .education-details h3,
+body.dark-mode .education-details h4,
+body.dark-mode .timeline-content h3,
+body.dark-mode .timeline-content h4 {
+    color: #64b5f6;
+}
+
+body.dark-mode .value-item p,
+body.dark-mode .project-content p,
+body.dark-mode .cert-item p,
+body.dark-mode .education-date,
+body.dark-mode .timeline-date,
+body.dark-mode .timeline-content li {
+    color: #b0b0b0;
+}
+
+body.dark-mode .skills {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #1a1a2e 100%);
+}
+
+body.dark-mode .skills-category h3 {
+    color: #64b5f6;
+}
+
+body.dark-mode .skill-name {
+    color: #e0e0e0;
+}
+
+body.dark-mode .skill-bar {
+    background: #2d2d44;
+}
+
+body.dark-mode .experience {
+    background: linear-gradient(135deg, #0f3460 0%, #16213e 50%, #1a1a2e 100%);
+}
+
+body.dark-mode .timeline::before {
+    background: linear-gradient(to bottom, #64b5f6, #bbdefb);
+}
+
+body.dark-mode .timeline-dot {
+    background: #64b5f6;
+    border: 3px solid #1a1a2e;
+    box-shadow: 0 0 0 3px #bbdefb;
+}
+
+body.dark-mode .projects {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f3460 75%, #1a1a2e 100%);
+}
+
+body.dark-mode .education {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+}
+
+body.dark-mode .education-icon {
+    background: linear-gradient(135deg, #64b5f6, #bbdefb);
+    color: #1a1a2e;
+}
+
+body.dark-mode .contact {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #1a1a2e 100%);
+}
+
+body.dark-mode .contact-form {
+    background: linear-gradient(135deg, #16213e 0%, #1a1a2e 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea {
+    background: #2d2d44;
+    border: 2px solid #444466;
+    color: #e0e0e0;
+}
+
+body.dark-mode .form-group input:focus,
+body.dark-mode .form-group textarea:focus {
+    border-color: #64b5f6;
+}
+
+body.dark-mode .contact-item span {
+    color: #e0e0e0;
+}
+
+body.dark-mode .footer {
+    background: #0f1a2e;
+}
+
+body.dark-mode .btn-primary {
+    background: linear-gradient(135deg, #64b5f6, #1976d2);
+    box-shadow: 0 4px 15px rgba(100, 181, 246, 0.3);
+}
+
+body.dark-mode .btn-secondary {
+    color: #64b5f6;
+    border: 2px solid #64b5f6;
+}
+
+body.dark-mode .btn-secondary:hover {
+    background: #64b5f6;
+    color: #1a1a2e;
+}
+
+body.dark-mode .soft-skill-tag {
+    background: linear-gradient(135deg, #1a237e, #283593);
+    color: #bbdefb;
+}
+
+body.dark-mode .tech-tag {
+    background: linear-gradient(135deg, #1a237e, #283593);
+    color: #bbdefb;
+}
+
+body.dark-mode .dark-mode-toggle {
+    background: linear-gradient(135deg, #f57c00, #ef6c00);
+    box-shadow: 0 4px 15px rgba(245, 124, 0, 0.3);
+}
+
+body.dark-mode .dark-mode-toggle:hover {
+    background: rgba(100, 181, 243, 0.3);
+}
+
+/* Animated Sun/Moon Icon */
+.dark-mode-toggle .sun-icon,
+.dark-mode-toggle .moon-icon {
+    position: absolute;
+    transition: all 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+
+.dark-mode-toggle .sun-icon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.dark-mode-toggle .moon-icon {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.5);
+}
+
+body.dark-mode .dark-mode-toggle .sun-icon {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+}
+
+body.dark-mode .dark-mode-toggle .moon-icon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .nav-controls {
+        position: absolute;
+        right: 70px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}
+
+/* Lazy loading styles */
+img[loading="lazy"] {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+img[loading="lazy"].loaded {
+    opacity: 1;
+}
+
+/* Fallback for no-JS environments */
+.no-js img[loading="lazy"] {
+    display: none;
+}
+
+/* Loading skeleton for images */
+.image-placeholder {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 4px;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+    
+    .scroll-indicator,
+    .dark-mode-toggle:hover,
+    .project-card:hover {
+        animation: none;
+        transform: none;
+    }
+}
+
+/* Portfolio Filtering */
+.filter-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 2rem 0;
+}
+
+.filter-btn {
+    padding: 0.5rem 1.5rem;
+    background: rgba(33, 150, 243, 0.1);
+    color: #2196F3;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #2196F3;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+}
+
+.project-card.filtered {
+    display: none;
+}
+
+/* Dark mode for filter buttons */
+body.dark-mode .filter-btn {
+    background: rgba(100, 181, 246, 0.2);
+    color: #bbdefb;
+}
+
+body.dark-mode .filter-btn:hover,
+body.dark-mode .filter-btn.active {
+    background: #64b5f6;
+    color: #1a1a2e;
+}
+
+/* Responsive adjustments for filters */
+@media (max-width: 768px) {
+    .filter-controls {
+        gap: 0.3rem;
+    }
+    
+    .filter-btn {
+        padding: 0.4rem 1rem;
+        font-size: 0.8rem;
+    }
 }

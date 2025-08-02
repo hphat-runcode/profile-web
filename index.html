@@ -4,9 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Trương Hòa Phát - Software Engineer</title>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Trương Hòa Phát - Software Engineering Student tại Đại học Nguyễn Tất Thành. Xem portfolio, kỹ năng và dự án của tôi.">
+    <meta name="keywords" content="Trương Hòa Phát, Software Engineer, Developer, Portfolio, Web Development, Python, JavaScript">
+    <meta name="author" content="Trương Hòa Phát">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags for Social Media -->
+    <meta property="og:title" content="Trương Hòa Phát - Software Engineer">
+    <meta property="og:description" content="Portfolio cá nhân của Trương Hòa Phát - Software Engineering Student tại Đại học Nguyễn Tất Thành">
+    <meta property="og:image" content="images/profile.jpg">
+    <meta property="og:url" content="https://your-portfolio-url.com">
+    <meta property="og:type" content="website">
+    
+    <!-- Twitter Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Trương Hòa Phát - Software Engineer">
+    <meta name="twitter:description" content="Portfolio cá nhân của Trương Hòa Phát - Software Engineering Student tại Đại học Nguyễn Tất Thành">
+    <meta name="twitter:image" content="images/profile.jpg">
+    
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="style.css" as="style">
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" as="font" crossorigin>
 </head>
 <body>
     <!-- Navigation -->
@@ -24,10 +47,16 @@
                 <li><a href="#education" class="nav-link">Học Vấn</a></li>
                 <li><a href="#contact" class="nav-link">Liên Hệ</a></li>
             </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+            <div class="nav-controls">
+                <button class="dark-mode-toggle" id="darkModeToggle">
+                    <i class="fas fa-sun sun-icon"></i>
+                    <i class="fas fa-moon moon-icon"></i>
+                </button>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
             </div>
         </div>
     </nav>
@@ -52,7 +81,7 @@
                 </div>
                 <div class="hero-image">
                     <div class="image-container">
-                        <img src="images/profile.jpg" alt="Trương Hòa Phát" class="profile-img">
+                        <img src="images/profile.jpg" alt="Trương Hòa Phát - Software Engineering Student" class="profile-img" loading="lazy">
                         <div class="image-background"></div>
                     </div>
                 </div>
@@ -64,9 +93,9 @@
     </section>
 
     <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">Giới Thiệu Về Tôi</h2>
+    <section id="about" class="about" aria-labelledby="about-heading">
+    <div class="container">
+        <h2 class="section-title" id="about-heading">Giới Thiệu Về Tôi</h2>
             <div class="about-content">
                 <div class="about-text">
                     <p class="about-paragraph">
@@ -168,9 +197,9 @@
     </section>
 
     <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <h2 class="section-title">Kinh Nghiệm</h2>
+    <section id="experience" class="experience" aria-labelledby="experience-heading">
+    <div class="container">
+        <h2 class="section-title" id="experience-heading">Kinh Nghiệm</h2>
             <div class="timeline">
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
@@ -206,109 +235,116 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <h2 class="section-title">Dự Án Nổi Bật</h2>
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="images/project1.jpg" alt="Student Management System">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3>Hệ Thống Quản Lý Sinh Viên</h3>
-                        <p>Ứng dụng web quản lý thông tin sinh viên với đầy đủ chức năng CRUD, 
-                           authentication và phân quyền người dùng.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">Django</span>
-                            <span class="tech-tag">PostgreSQL</span>
-                            <span class="tech-tag">Bootstrap</span>
+    <section id="projects" class="projects" aria-labelledby="projects-heading">
+    <div class="container">
+        <h2 class="section-title" id="projects-heading">Dự Án Nổi Bật</h2>
+        <div class="filter-controls">
+            <button class="filter-btn active" data-filter="all">Tất cả</button>
+            <button class="filter-btn" data-filter="web">Web Development</button>
+            <button class="filter-btn" data-filter="python">Python</button>
+            <button class="filter-btn" data-filter="security">Bảo mật</button>
+            <button class="filter-btn" data-filter="visualization">Visualization</button>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card" data-category="web python">
+                <div class="project-image">
+                    <img src="images/project1.jpg" alt="Hệ Thống Quản Lý Sinh Viên - Ứng dụng web quản lý thông tin sinh viên" loading="lazy">
+                    <div class="project-overlay">
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
                         </div>
                     </div>
                 </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="images/project2.jpg" alt="E-commerce Website">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
+                <div class="project-content">
+                    <h3>Hệ Thống Quản Lý Sinh Viên</h3>
+                    <p>Ứng dụng web quản lý thông tin sinh viên với đầy đủ chức năng CRUD, 
+                    authentication và phân quyền người dùng.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Django</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">Bootstrap</span>
                     </div>
-                    <div class="project-content">
-                        <h3>Website Thương Mại Điện Tử</h3>
-                        <p>Platform bán hàng online với giỏ hàng, thanh toán, quản lý đơn hàng 
-                           và hệ thống review sản phẩm.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">React</span>
-                            <span class="tech-tag">Node.js</span>
-                            <span class="tech-tag">MongoDB</span>
-                            <span class="tech-tag">Stripe API</span>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="web">
+                <div class="project-image">
+                    <img src="images/project2.jpg" alt="Website Thương Mại Điện Tử - Platform bán hàng online" loading="lazy">
+                    <div class="project-overlay">
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
                         </div>
                     </div>
                 </div>
-
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="images/project3.jpg" alt="Algorithm Visualizer">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
+                <div class="project-content">
+                    <h3>Website Thương Mại Điện Tử</h3>
+                    <p>Platform bán hàng online với giỏ hàng, thanh toán, quản lý đơn hàng 
+                    và hệ thống review sản phẩm.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">MongoDB</span>
+                        <span class="tech-tag">Stripe API</span>
                     </div>
-                    <div class="project-content">
-                        <h3>Trình Mô Phỏng Thuật Toán</h3>
-                        <p>Ứng dụng web tương tác để visualize các thuật toán sắp xếp và tìm kiếm, 
-                           giúp sinh viên hiểu rõ hơn về cấu trúc dữ liệu.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">JavaScript</span>
-                            <span class="tech-tag">HTML5 Canvas</span>
-                            <span class="tech-tag">CSS3</span>
-                            <span class="tech-tag">D3.js</span>
+                </div>
+            </div>
+
+            <div class="project-card" data-category="visualization">
+                <div class="project-image">
+                    <img src="images/project3.jpg" alt="Trình Mô Phỏng Thuật Toán - Ứng dụng web tương tác để visualize các thuật toán" loading="lazy">
+                    <div class="project-overlay">
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
                         </div>
                     </div>
                 </div>
+                <div class="project-content">
+                    <h3>Trình Mô Phỏng Thuật Toán</h3>
+                    <p>Ứng dụng web tương tác để visualize các thuật toán sắp xếp và tìm kiếm, 
+                    giúp sinh viên hiểu rõ hơn về cấu trúc dữ liệu.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">HTML5 Canvas</span>
+                        <span class="tech-tag">CSS3</span>
+                        <span class="tech-tag">D3.js</span>
+                    </div>
+                </div>
+            </div>
 
-                <div class="project-card">
-                    <div class="project-image">
-                        <img src="images/project4.jpg" alt="Security Scanner">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
-                                <a href="#" class="project-link"><i class="fab fa-github"></i></a>
-                            </div>
+            <div class="project-card" data-category="python security">
+                <div class="project-image">
+                    <img src="images/project4.jpg" alt="Công Cụ Quét Bảo Mật - Tool Python để scan và phát hiện các lỗ hổng bảo mật" loading="lazy">
+                    <div class="project-overlay">
+                        <div class="project-links">
+                            <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a>
+                            <a href="#" class="project-link"><i class="fab fa-github"></i></a>
                         </div>
                     </div>
-                    <div class="project-content">
-                        <h3>Công Cụ Quét Bảo Mật</h3>
-                        <p>Tool Python để scan và phát hiện các lỗ hổng bảo mật cơ bản trong 
-                           ứng dụng web, tích hợp báo cáo chi tiết.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">Requests</span>
-                            <span class="tech-tag">BeautifulSoup</span>
-                            <span class="tech-tag">SQLMap</span>
-                        </div>
+                </div>
+                <div class="project-content">
+                    <h3>Công Cụ Quét Bảo Mật</h3>
+                    <p>Tool Python để scan và phát hiện các lỗ hổng bảo mật cơ bản trong 
+                    ứng dụng web, tích hợp báo cáo chi tiết.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Requests</span>
+                        <span class="tech-tag">BeautifulSoup</span>
+                        <span class="tech-tag">SQLMap</span>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
     </section>
 
     <!-- Education Section -->
-    <section id="education" class="education">
-        <div class="container">
-            <h2 class="section-title">Học Vấn & Chứng Chỉ</h2>
+    <section id="education" class="education" aria-labelledby="education-heading">
+    <div class="container">
+        <h2 class="section-title" id="education-heading">Học Vấn & Chứng Chỉ</h2>
             <div class="education-content">
                 <div class="education-item">
                     <div class="education-icon">
@@ -355,9 +391,9 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <h2 class="section-title">Liên Hệ Với Tôi</h2>
+    <section id="contact" class="contact" aria-labelledby="contact-heading">
+    <div class="container">
+        <h2 class="section-title" id="contact-heading">Liên Hệ Với Tôi</h2>
             <div class="contact-content">
                 <div class="contact-info">
                     <h3>Thông Tin Liên Hệ</h3>
